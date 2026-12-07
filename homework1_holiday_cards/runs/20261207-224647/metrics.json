@@ -1,0 +1,83 @@
+{
+  "model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+  "method": "Nebius Serverless AI Endpoint",
+  "size": "512x512",
+  "steps": 20,
+  "guidance_scale": 4.5,
+  "started_at_utc": "2026-12-07T21:46:47.140479+00:00",
+  "measure": "End-to-end client request time, including network and response transfer",
+  "assets": [
+    {
+      "file": "card-01.png",
+      "gift": "a brass telescope",
+      "prompt": "A warm watercolor holiday card illustration for a child: a brass telescope displayed as a special gift beside a small decorated evergreen tree, soft falling snow outside a window, glowing golden lights, deep blue and cream palette, hand-painted storybook texture, gentle and joyful, centered composition, no people, no faces, no letters, no text, no logo, no watermark",
+      "seed": 1001,
+      "request_seconds": 5.738
+    },
+    {
+      "file": "card-02.png",
+      "gift": "a wooden toy train",
+      "prompt": "A warm watercolor holiday card illustration for a child: a wooden toy train displayed as a special gift beside a small decorated evergreen tree, soft falling snow outside a window, glowing golden lights, deep blue and cream palette, hand-painted storybook texture, gentle and joyful, centered composition, no people, no faces, no letters, no text, no logo, no watermark",
+      "seed": 1002,
+      "request_seconds": 1.781
+    },
+    {
+      "file": "card-03.png",
+      "gift": "a red bicycle",
+      "prompt": "A warm watercolor holiday card illustration for a child: a red bicycle displayed as a special gift beside a small decorated evergreen tree, soft falling snow outside a window, glowing golden lights, deep blue and cream palette, hand-painted storybook texture, gentle and joyful, centered composition, no people, no faces, no letters, no text, no logo, no watermark",
+      "seed": 1003,
+      "request_seconds": 1.786
+    },
+    {
+      "file": "card-04.png",
+      "gift": "a plush puppy",
+      "prompt": "A warm watercolor holiday card illustration for a child: a plush puppy displayed as a special gift beside a small decorated evergreen tree, soft falling snow outside a window, glowing golden lights, deep blue and cream palette, hand-painted storybook texture, gentle and joyful, centered composition, no people, no faces, no letters, no text, no logo, no watermark",
+      "seed": 1004,
+      "request_seconds": 1.803
+    },
+    {
+      "file": "card-05.png",
+      "gift": "a colorful kite",
+      "prompt": "A warm watercolor holiday card illustration for a child: a colorful kite displayed as a special gift beside a small decorated evergreen tree, soft falling snow outside a window, glowing golden lights, deep blue and cream palette, hand-painted storybook texture, gentle and joyful, centered composition, no people, no faces, no letters, no text, no logo, no watermark",
+      "seed": 1005,
+      "request_seconds": 1.791
+    },
+    {
+      "file": "card-06.png",
+      "gift": "a carved music box",
+      "prompt": "A warm watercolor holiday card illustration for a child: a carved music box displayed as a special gift beside a small decorated evergreen tree, soft falling snow outside a window, glowing golden lights, deep blue and cream palette, hand-painted storybook texture, gentle and joyful, centered composition, no people, no faces, no letters, no text, no logo, no watermark",
+      "seed": 1006,
+      "request_seconds": 1.807
+    },
+    {
+      "file": "card-07.png",
+      "gift": "a pair of ice skates",
+      "prompt": "A warm watercolor holiday card illustration for a child: a pair of ice skates displayed as a special gift beside a small decorated evergreen tree, soft falling snow outside a window, glowing golden lights, deep blue and cream palette, hand-painted storybook texture, gentle and joyful, centered composition, no people, no faces, no letters, no text, no logo, no watermark",
+      "seed": 1007,
+      "request_seconds": 1.806
+    },
+    {
+      "file": "card-08.png",
+      "gift": "an illustrated storybook",
+      "prompt": "A warm watercolor holiday card illustration for a child: an illustrated storybook displayed as a special gift beside a small decorated evergreen tree, soft falling snow outside a window, glowing golden lights, deep blue and cream palette, hand-painted storybook texture, gentle and joyful, centered composition, no people, no faces, no letters, no text, no logo, no watermark",
+      "seed": 1008,
+      "request_seconds": 1.859
+    },
+    {
+      "file": "card-09.png",
+      "gift": "a friendly toy robot",
+      "prompt": "A warm watercolor holiday card illustration for a child: a friendly toy robot displayed as a special gift beside a small decorated evergreen tree, soft falling snow outside a window, glowing golden lights, deep blue and cream palette, hand-painted storybook texture, gentle and joyful, centered composition, no people, no faces, no letters, no text, no logo, no watermark",
+      "seed": 1009,
+      "request_seconds": 1.801
+    },
+    {
+      "file": "card-10.png",
+      "gift": "a glass snow globe",
+      "prompt": "A warm watercolor holiday card illustration for a child: a glass snow globe displayed as a special gift beside a small decorated evergreen tree, soft falling snow outside a window, glowing golden lights, deep blue and cream palette, hand-painted storybook texture, gentle and joyful, centered composition, no people, no faces, no letters, no text, no logo, no watermark",
+      "seed": 1010,
+      "request_seconds": 1.835
+    }
+  ],
+  "finished_at_utc": "2026-12-07T21:47:09.179284+00:00",
+  "median_request_seconds": 1.804
+}
