@@ -1,0 +1,98 @@
+{
+  "run_id": "utrecht-birthday-02",
+  "prepared_at": "2026-12-31T18:35:00.541838+00:00",
+  "selection_method": "assistant visual preflight; human evaluation pending",
+  "records_sha256": "58066285f5c252b6edd8c2aa6003b4fefc0a00334424a36412ea58c49e240385",
+  "selections": [
+    {
+      "id": "01-human-reveal",
+      "status": "selected",
+      "source": "Nebius Sana keyframe",
+      "source_run": "utrecht-birthday-01",
+      "source_sha256": "1d867d5c601b9323000d76c584c72bb75f6067aa4dbfa75b1b0128d0b47a29eb",
+      "selected_sha256": "1d867d5c601b9323000d76c584c72bb75f6067aa4dbfa75b1b0128d0b47a29eb",
+      "object_key": "runs/capstone-utrecht/utrecht-birthday-02/assets/01-human-reveal/image.png"
+    },
+    {
+      "id": "02-hamster-reveal",
+      "status": "selected",
+      "source": "Nebius Sana keyframe",
+      "source_run": "utrecht-birthday-01",
+      "source_sha256": "cfbd5509ce0ab54192202ef4616506b0c5ea480c795d18738a48741631d4b4e6",
+      "selected_sha256": "cfbd5509ce0ab54192202ef4616506b0c5ea480c795d18738a48741631d4b4e6",
+      "object_key": "runs/capstone-utrecht/utrecht-birthday-02/assets/02-hamster-reveal/image.png"
+    },
+    {
+      "id": "03-human-key",
+      "status": "selected",
+      "source": "Nebius Sana keyframe",
+      "source_run": "utrecht-birthday-01",
+      "source_sha256": "02f1f4fab56e2f1163c58a14279d99e2de334051fa49407fc0994bb64d2fdf9a",
+      "selected_sha256": "02f1f4fab56e2f1163c58a14279d99e2de334051fa49407fc0994bb64d2fdf9a",
+      "object_key": "runs/capstone-utrecht/utrecht-birthday-02/assets/03-human-key/image.png"
+    },
+    {
+      "id": "04-hamster-key",
+      "status": "selected",
+      "source": "Nebius Sana keyframe",
+      "source_run": "utrecht-birthday-01",
+      "source_sha256": "2f693d37582410f1099fca9a9a0cc4e79f82e2d3856dd340bafc03645a8d1dcd",
+      "selected_sha256": "2f693d37582410f1099fca9a9a0cc4e79f82e2d3856dd340bafc03645a8d1dcd",
+      "object_key": "runs/capstone-utrecht/utrecht-birthday-02/assets/04-hamster-key/image.png"
+    },
+    {
+      "id": "05-human-door",
+      "status": "selected",
+      "source": "OpenAI imagegen edit of Nebius Sana keyframe",
+      "source_run": "utrecht-repair-01",
+      "source_sha256": "d3d636b8590fec1702ec247068af5e35543907457110294c14d1b1a5c07a2780",
+      "selected_sha256": "1bdf4779316f3be31e3a7803581d6f460d240a9f9d230a67341b3518fb516f29",
+      "object_key": "runs/capstone-utrecht/utrecht-birthday-02/assets/05-human-door/image.png"
+    },
+    {
+      "id": "06-hamster-door",
+      "status": "selected",
+      "source": "OpenAI imagegen edit of Nebius Sana keyframe",
+      "source_run": "utrecht-birthday-01",
+      "source_sha256": "c601b5ef09fdb0183c0f124b2fcb57e35b8a1f8662a6ef30ee0cfe9e5b89cc58",
+      "selected_sha256": "b2bdf43992e1074f4132e44b41c0830797afafcda00ddb522c6e9d96d0f7561e",
+      "object_key": "runs/capstone-utrecht/utrecht-birthday-02/assets/06-hamster-door/image.png"
+    },
+    {
+      "id": "07-human-gold",
+      "status": "selected",
+      "source": "OpenAI imagegen edit of Nebius Sana keyframe",
+      "source_run": "utrecht-repair-01",
+      "source_sha256": "1d48b842e0c0c5eb976e686bfe4bd0e81c1f22bdccfd3fd19104472f3573b68f",
+      "selected_sha256": "fbfdf99fbf7cb80618aed4eeb40de523274f3d1bb664eb81c7a23b57e1c65dd6",
+      "object_key": "runs/capstone-utrecht/utrecht-birthday-02/assets/07-human-gold/image.png"
+    },
+    {
+      "id": "08-hamster-gold",
+      "status": "selected",
+      "source": "OpenAI imagegen edit of Nebius Sana keyframe",
+      "source_run": "utrecht-birthday-01",
+      "source_sha256": "6b0ade6715b87c8c6b40d9e9ee2258cf9d185defbd1eb52df69ca91f333ed35a",
+      "selected_sha256": "326f27935cad77123aec3e3548118ee0d2e35a0257f9a33e8d170ce585dae6e9",
+      "object_key": "runs/capstone-utrecht/utrecht-birthday-02/assets/08-hamster-gold/image.png"
+    },
+    {
+      "id": "09-human-celebration",
+      "status": "selected",
+      "source": "OpenAI imagegen edit of Nebius Sana keyframe",
+      "source_run": "utrecht-birthday-01",
+      "source_sha256": "40f45c5a50b86353955486f9ed0141c2e2daf4090889664acf9af4a73f4a62f4",
+      "selected_sha256": "8354c05834653d400d50c7bae3af08bbd438277818e1134ac796b243bb30e6a6",
+      "object_key": "runs/capstone-utrecht/utrecht-birthday-02/assets/09-human-celebration/image.png"
+    },
+    {
+      "id": "10-hamster-celebration",
+      "status": "selected",
+      "source": "OpenAI imagegen edit of Nebius Sana keyframe",
+      "source_run": "utrecht-birthday-01",
+      "source_sha256": "32b592084b0593fc4a4f5fd5c9dcef667874ef70ecd151a396fc35d5847126b9",
+      "selected_sha256": "697cc153a06211c53b7b74cd840ee4ec83ab112f3e00e6c11815113ca013d503",
+      "object_key": "runs/capstone-utrecht/utrecht-birthday-02/assets/10-hamster-celebration/image.png"
+    }
+  ]
+}

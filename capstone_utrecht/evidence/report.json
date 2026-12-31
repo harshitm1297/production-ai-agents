@@ -1,0 +1,24 @@
+{
+  "run_id": "utrecht-birthday-02",
+  "inputs": 10,
+  "completed_videos": 10,
+  "success_rate": 1.0,
+  "video_model_load_s": 1054.04,
+  "video_worker_runtime_s": 1828.96,
+  "video_p95_generation_s": 77.94,
+  "human_labelled": 10,
+  "human_quality_baseline_pass_rate": 1.0,
+  "judge_labelled_overlap": 10,
+  "judge_human_agreement": 0.5,
+  "estimated_video_worker_gpu_usd_excludes_job_overhead": 2.29,
+  "estimated_compute_usd_from_job_windows": 4.5435,
+  "compute_estimate_complete": true,
+  "compute_estimate_is_lower_bound": true,
+  "estimated_compute_usd_per_human_accepted_video": 0.454,
+  "slo": {
+    "success_rate_at_least": 0.8,
+    "video_p95_generation_s_at_most": 600
+  },
+  "slo_met": true,
+  "limitations": "Compute estimate uses Nebius Job running windows and excludes storage, attached disk, API, image edits, taxes and billing adjustments. Compare with Nebius billing for actual cost."
+}

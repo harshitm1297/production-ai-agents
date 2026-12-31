@@ -1,0 +1,106 @@
+{
+  "run_id": "utrecht-birthday-02",
+  "clips": {
+    "01-human-reveal": {
+      "bytes": 455607,
+      "duration_s": 5.06,
+      "fps": 16.0,
+      "size": [
+        832,
+        480
+      ],
+      "decode_ok": true
+    },
+    "02-hamster-reveal": {
+      "bytes": 997265,
+      "duration_s": 5.06,
+      "fps": 16.0,
+      "size": [
+        832,
+        480
+      ],
+      "decode_ok": true
+    },
+    "03-human-key": {
+      "bytes": 622418,
+      "duration_s": 5.06,
+      "fps": 16.0,
+      "size": [
+        832,
+        480
+      ],
+      "decode_ok": true
+    },
+    "04-hamster-key": {
+      "bytes": 846706,
+      "duration_s": 5.06,
+      "fps": 16.0,
+      "size": [
+        832,
+        480
+      ],
+      "decode_ok": true
+    },
+    "05-human-door": {
+      "bytes": 510347,
+      "duration_s": 5.06,
+      "fps": 16.0,
+      "size": [
+        832,
+        480
+      ],
+      "decode_ok": true
+    },
+    "06-hamster-door": {
+      "bytes": 482913,
+      "duration_s": 5.06,
+      "fps": 16.0,
+      "size": [
+        832,
+        480
+      ],
+      "decode_ok": true
+    },
+    "07-human-gold": {
+      "bytes": 349072,
+      "duration_s": 5.06,
+      "fps": 16.0,
+      "size": [
+        832,
+        480
+      ],
+      "decode_ok": true
+    },
+    "08-hamster-gold": {
+      "bytes": 566249,
+      "duration_s": 5.06,
+      "fps": 16.0,
+      "size": [
+        832,
+        480
+      ],
+      "decode_ok": true
+    },
+    "09-human-celebration": {
+      "bytes": 496150,
+      "duration_s": 5.06,
+      "fps": 16.0,
+      "size": [
+        832,
+        480
+      ],
+      "decode_ok": true
+    },
+    "10-hamster-celebration": {
+      "bytes": 417313,
+      "duration_s": 5.06,
+      "fps": 16.0,
+      "size": [
+        832,
+        480
+      ],
+      "decode_ok": true
+    }
+  },
+  "total_duration_s": 50.6
+}

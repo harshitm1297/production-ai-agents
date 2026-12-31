@@ -1,0 +1,82 @@
+[
+  {
+    "id": "01-human-reveal",
+    "kind": "human",
+    "human_verdict": "PASS",
+    "judge_verdict": "RETRY",
+    "judge_reason": "Composition, photorealistic human style, shorter girlfriend's curious happy smile, and Utrecht-style gabled houses with garden path are all good, with no text or logos. However, the man is fair-skinned rather than the briefed warm brown skin, and no canal is visible despite the canal-side setting being called for.",
+    "judge_model": "moonshotai/Kimi-K3"
+  },
+  {
+    "id": "02-hamster-reveal",
+    "kind": "hamster",
+    "human_verdict": "PASS",
+    "judge_verdict": "PASS",
+    "judge_reason": "Storybook hamster style is correct, with a taller brown male and shorter female walking side by side on a canal-side garden path; gabled Utrecht canal houses and canal are clearly recognisable, anatomy is plausible, and no readable text or logos appear. Minor deviation: the female's gaze reads slightly toward the viewer rather than clearly at him, and they walk toward camera rather than visibly toward a townhouse, but all principal subjects and setting elements are present and the frame works for a 5-second shot.",
+    "judge_model": "moonshotai/Kimi-K3"
+  },
+  {
+    "id": "03-human-key",
+    "kind": "human",
+    "human_verdict": "PASS",
+    "judge_verdict": "RETRY",
+    "judge_reason": "Composition, Utrecht canal backdrop, key handover, and surprised expression are all present, but the man is depicted as light-skinned rather than the specified brown-skinned, and the render is stylized 3D CGI rather than photorealistic human style.",
+    "judge_model": "moonshotai/Kimi-K3"
+  },
+  {
+    "id": "04-hamster-key",
+    "kind": "hamster",
+    "human_verdict": "PASS",
+    "judge_verdict": "PASS",
+    "judge_reason": "Storybook hamster style is correct, with a taller brown male hamster handing a tiny house key to the shorter female, whose open-mouthed expression reads as surprised and delighted. Recognisable Utrecht gabled canal houses, canal, and a small flowered garden are all present. No readable text or logos, anatomy is plausible for the style, and the moment works as a 5-second keyframe. Minor deduction for the female's long pink mouse-like tail and the key not being fully rested in her paws.",
+    "judge_model": "moonshotai/Kimi-K3"
+  },
+  {
+    "id": "05-human-door",
+    "kind": "human",
+    "human_verdict": "PASS",
+    "judge_verdict": "RETRY",
+    "judge_reason": "Scene, canal-side Utrecht setting, flowers, happy surprise, and door-opening action are all correct with plausible anatomy and no text. However, the boyfriend is depicted as light-skinned, not brown-skinned as specified in the brief \u2014 a key character attribute mismatch.",
+    "judge_model": "moonshotai/Kimi-K3"
+  },
+  {
+    "id": "06-hamster-door",
+    "kind": "hamster",
+    "human_verdict": "PASS",
+    "judge_verdict": "PASS",
+    "judge_reason": "Storybook hamster style is spot-on: shorter female in green dress unlocks the front door with a key while the taller brown male watches her delighted reaction; recognizable Utrecht gabled canal houses, canal, and garden flowers framing the doorway; happy-surprise expressions, plausible anatomy, no logos. Minor deduction for a small readable numeral '1' on the central gable.",
+    "judge_model": "moonshotai/Kimi-K3"
+  },
+  {
+    "id": "07-human-gold",
+    "kind": "human",
+    "human_verdict": "PASS",
+    "judge_verdict": "RETRY",
+    "judge_reason": "Composition, photorealistic style, joyful shorter girlfriend, open box with three distinguishable gold pieces (necklace, bracelet, nose ring) and Utrecht canal backdrop all match, but the man is light-skinned rather than the specified brown-skinned, and the setting reads as canal-side street more than a garden beside the house.",
+    "judge_model": "moonshotai/Kimi-K3"
+  },
+  {
+    "id": "08-hamster-gold",
+    "kind": "hamster",
+    "human_verdict": "PASS",
+    "judge_verdict": "PASS",
+    "judge_reason": "Taller male hamster presents an open box with three clearly distinguishable gold pieces (pendant necklace, chain bracelet, small nose ring); shorter female looks overjoyed. Storybook hamster style, recognisable Utrecht canal with gabled brick houses and garden flowers, no readable text or logos, plausible anatomy, suitable 5-second keyframe.",
+    "judge_model": "moonshotai/Kimi-K3"
+  },
+  {
+    "id": "09-human-celebration",
+    "kind": "human",
+    "human_verdict": "PASS",
+    "judge_verdict": "RETRY",
+    "judge_reason": "Most elements are correct: photorealistic style, golden-hour Utrecht canal backdrop, shorter girlfriend with gold necklace, bracelet and nose ring, bearded taller boyfriend, embrace, and a small cake with candles and no writing. However, the boyfriend is fair-skinned with a reddish beard, not brown-skinned as explicitly specified, and the setting reads more as a canal-side terrace than a home garden. Key character attribute must be corrected.",
+    "judge_model": "moonshotai/Kimi-K3"
+  },
+  {
+    "id": "10-hamster-celebration",
+    "kind": "hamster",
+    "human_verdict": "PASS",
+    "judge_verdict": "PASS",
+    "judge_reason": "All required elements present: shorter female hamster in green dress wears gold necklace, bracelet and nose ring while embracing the taller brown male; small birthday cake with candles and no writing sits nearby; recognisable Utrecht canal houses, bridge and canal behind a flowered garden terrace in warm golden-hour light; storybook hamster style consistent, anatomy plausible, no readable text or logos. Minor note: the male also wears a gold pendant necklace, which slightly dilutes the focus on the female's gifted jewelry, but nothing required is missing.",
+    "judge_model": "moonshotai/Kimi-K3"
+  }
+]

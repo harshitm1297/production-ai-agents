@@ -15,7 +15,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 
 def now() -> str:
@@ -57,6 +57,17 @@ def valid_video(path: Path) -> bool:
         return b"ftyp" in stream.read(32)
 
 
+def landscape_frame(still: Image.Image, size: tuple[int, int]) -> Image.Image:
+    """Keep the whole square keyframe visible in a 16:9 frame."""
+    rgb = still.convert("RGB")
+    backdrop = ImageOps.fit(rgb, size).filter(ImageFilter.GaussianBlur(radius=24))
+    backdrop = ImageEnhance.Brightness(backdrop).enhance(0.65)
+    foreground = ImageOps.contain(rgb, size)
+    backdrop.paste(foreground, ((size[0] - foreground.width) // 2,
+                                (size[1] - foreground.height) // 2))
+    return backdrop
+
+
 def prompt_for(row: dict) -> str:
     setting = (
         "Utrecht, Netherlands, recognisable Dutch canal-side brick townhouse, "
@@ -86,6 +97,9 @@ def main() -> None:
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--max-records", type=int, default=10)
+    parser.add_argument("--seed-offset", type=int, default=0)
+    parser.add_argument("--stop-after", type=int, default=0,
+                        help="For resume evidence: intentionally fail after N new images")
     parser.add_argument("--stage", choices=["image", "video"], required=True)
     args = parser.parse_args()
     rows = [json.loads(line) for line in args.manifest.read_text(encoding="utf-8").splitlines() if line]
@@ -118,7 +132,7 @@ def main() -> None:
             folder.mkdir(exist_ok=True)
             trace(trace_path, row["id"], "image", "started")
             t = time.monotonic()
-            seed = 2027 + int(row["id"].split("-")[0])
+            seed = 2027 + args.seed_offset + int(row["id"].split("-")[0])
             generator = torch.Generator(device="cuda").manual_seed(seed)
             image = image_pipe(prompt=prompt_for(row), **SANA.params, generator=generator).images[0]
             with staged(folder / "image.png") as temp:
@@ -130,6 +144,10 @@ def main() -> None:
             save_json(metrics_path, metrics)
             trace(trace_path, row["id"], "image", "completed")
             print(f"image {row['id']} finished", flush=True)
+            if args.stop_after and i + 1 >= args.stop_after:
+                metrics["intentional_interruption_after_images"] = i + 1
+                save_json(metrics_path, metrics)
+                raise RuntimeError(f"intentional_interruption_after_{i + 1}_images")
         del image_pipe
         gc.collect()
         torch.cuda.empty_cache()
@@ -148,9 +166,11 @@ def main() -> None:
             folder = args.out / row["id"]
             trace(trace_path, row["id"], "video", "started")
             with Image.open(folder / "image.png") as still:
-                first_frame = ImageOps.fit(still.convert("RGB"), WAN_I2V.size)
+                first_frame = landscape_frame(still, WAN_I2V.size)
+            with staged(folder / "video_input.png") as temp:
+                first_frame.save(temp, format="PNG")
             t = time.monotonic()
-            seed = 4040 + int(row["id"].split("-")[0])
+            seed = 4040 + args.seed_offset + int(row["id"].split("-")[0])
             generator = torch.Generator(device="cuda").manual_seed(seed)
             frames = video_pipe(image=first_frame, prompt=row["motion"] + " Preserve subjects, outfits and setting. No text or watermarks.", **WAN_I2V.params, generator=generator).frames[0]
             with staged(folder / "video.mp4") as temp:

@@ -1,0 +1,14 @@
+{
+  "run_id": "utrecht-resume-demo",
+  "before_count": 2,
+  "after_count": 3,
+  "preserved_ids": [
+    "01-human-reveal",
+    "02-hamster-reveal"
+  ],
+  "new_ids": [
+    "03-human-key"
+  ],
+  "redrawn_finished_ids": [],
+  "resume_pass": true
+}

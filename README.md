@@ -1,8 +1,8 @@
-# Production AI Agents — Homework 1
+# Production AI Agents — media projects
 
-## Standard capstone (work in progress)
+## Standard capstone
 
-[Utrecht birthday gift project](capstone_utrecht/README.md): five paired human/hamster scenes, ten video input records, Nebius image and video Jobs, Object Storage outputs, and evaluation scripts. Start with its one-image pilot. Live results and final agent/evaluation evidence are still to be collected.
+[Utrecht birthday gift project](capstone_utrecht/README.md): five paired human/hamster scenes, ten completed video records, Nebius image and video Jobs, Object Storage outputs, agent tools, and evaluation evidence. The [silent story preview](capstone_utrecht/samples/utrecht-birthday-story-silent.mp4) contains all ten scenes.
 
 ## Homework 1
 

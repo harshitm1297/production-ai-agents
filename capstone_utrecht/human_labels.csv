@@ -1,11 +1,11 @@
 id,human_verdict,notes
-01-human-reveal,,
-02-hamster-reveal,,
-03-human-key,,
-04-hamster-key,,
-05-human-door,,
-06-hamster-door,,
-07-human-gold,,
-08-hamster-gold,,
-09-human-celebration,,
-10-hamster-celebration,,
+01-human-reveal,PASS,User reviewed selected utrecht-birthday-02 image
+02-hamster-reveal,PASS,User reviewed selected utrecht-birthday-02 image
+03-human-key,PASS,User reviewed selected utrecht-birthday-02 image
+04-hamster-key,PASS,User reviewed selected utrecht-birthday-02 image
+05-human-door,PASS,User reviewed selected utrecht-birthday-02 image
+06-hamster-door,PASS,User reviewed selected utrecht-birthday-02 image
+07-human-gold,PASS,User reviewed selected utrecht-birthday-02 image
+08-hamster-gold,PASS,User reviewed selected utrecht-birthday-02 image
+09-human-celebration,PASS,User reviewed selected utrecht-birthday-02 image
+10-hamster-celebration,PASS,User reviewed selected utrecht-birthday-02 image
