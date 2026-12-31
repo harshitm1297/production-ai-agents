@@ -8,7 +8,9 @@ from __future__ import annotations
 import argparse
 import gc
 import json
+import shutil
 import sys
+import tempfile
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -21,15 +23,38 @@ def now() -> str:
 
 
 def save_json(path: Path, value: dict) -> None:
-    temp = path.with_suffix(".tmp")
-    temp.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
-    temp.replace(path)
+    raw = (json.dumps(value, indent=2) + "\n").encode("utf-8")
+    with tempfile.NamedTemporaryFile(suffix=".json") as temp:
+        temp.write(raw)
+        temp.flush()
+        shutil.copyfile(temp.name, path)
+    if path.stat().st_size != len(raw):
+        raise OSError(f"Incomplete Object Storage write: {path}")
 
 
 def trace(path: Path, record_id: str, stage: str, event: str) -> None:
-    with path.open("a", encoding="utf-8") as stream:
-        stream.write(json.dumps({"at": now(), "record_id": record_id,
-                                 "stage": stage, "event": event}) + "\n")
+    folder = path / record_id
+    folder.mkdir(exist_ok=True)
+    save_json(folder / f"{stage}-{event}.json", {"at": now(), "record_id": record_id,
+                                                "stage": stage, "event": event})
+
+
+def valid_image(path: Path) -> bool:
+    if not path.is_file() or path.stat().st_size < 1024:
+        return False
+    try:
+        with Image.open(path) as image:
+            image.verify()
+        return True
+    except OSError:
+        return False
+
+
+def valid_video(path: Path) -> bool:
+    if not path.is_file() or path.stat().st_size < 1024:
+        return False
+    with path.open("rb") as stream:
+        return b"ftyp" in stream.read(32)
 
 
 def prompt_for(row: dict) -> str:
@@ -68,7 +93,8 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     metrics_path = args.out / "metrics.json"
-    trace_path = args.out / "traces.jsonl"
+    trace_path = args.out / "traces"
+    trace_path.mkdir(exist_ok=True)
     metrics = json.loads(metrics_path.read_text(encoding="utf-8")) if metrics_path.exists() else {"records": {}}
     metrics[f"{args.stage}_started_at"] = now()
     metrics["model_image"] = "Efficient-Large-Model/Sana_1600M_1024px_diffusers"
@@ -78,9 +104,9 @@ def main() -> None:
     sys.path.insert(0, "/app")
     import torch
 
-    image_pending = [r for r in rows if not (args.out / r["id"] / "image.png").is_file()] if args.stage == "image" else []
+    image_pending = [r for r in rows if not valid_image(args.out / r["id"] / "image.png")] if args.stage == "image" else []
     if image_pending:
-        from batch_inference import load_image_model
+        from batch_inference import load_image_model, staged
         from models import SANA
 
         loaded_at = time.monotonic()
@@ -95,9 +121,10 @@ def main() -> None:
             seed = 2027 + int(row["id"].split("-")[0])
             generator = torch.Generator(device="cuda").manual_seed(seed)
             image = image_pipe(prompt=prompt_for(row), **SANA.params, generator=generator).images[0]
-            temp = folder / "image.tmp.png"
-            image.save(temp, format="PNG")
-            temp.replace(folder / "image.png")
+            with staged(folder / "image.png") as temp:
+                image.save(temp, format="PNG")
+            if not valid_image(folder / "image.png"):
+                raise OSError(f"Invalid image write for {row['id']}")
             metrics["records"].setdefault(row["id"], {})["image_s"] = round(time.monotonic() - t, 2)
             metrics["records"][row["id"]]["image_finished_at"] = now()
             save_json(metrics_path, metrics)
@@ -107,9 +134,9 @@ def main() -> None:
         gc.collect()
         torch.cuda.empty_cache()
 
-    video_pending = [r for r in rows if not (args.out / r["id"] / "video.mp4").is_file()] if args.stage == "video" else []
+    video_pending = [r for r in rows if not valid_video(args.out / r["id"] / "video.mp4")] if args.stage == "video" else []
     if video_pending:
-        from batch_inference import load_video_model
+        from batch_inference import load_video_model, staged
         from models import WAN_I2V
         from diffusers.utils import export_to_video
 
@@ -126,9 +153,10 @@ def main() -> None:
             seed = 4040 + int(row["id"].split("-")[0])
             generator = torch.Generator(device="cuda").manual_seed(seed)
             frames = video_pipe(image=first_frame, prompt=row["motion"] + " Preserve subjects, outfits and setting. No text or watermarks.", **WAN_I2V.params, generator=generator).frames[0]
-            temp = folder / "video.tmp.mp4"
-            export_to_video(frames, str(temp), fps=WAN_I2V.fps)
-            temp.replace(folder / "video.mp4")
+            with staged(folder / "video.mp4") as temp:
+                export_to_video(frames, str(temp), fps=WAN_I2V.fps)
+            if not valid_video(folder / "video.mp4"):
+                raise OSError(f"Invalid video write for {row['id']}")
             metrics["records"].setdefault(row["id"], {})["video_s"] = round(time.monotonic() - t, 2)
             metrics["records"][row["id"]]["video_finished_at"] = now()
             save_json(metrics_path, metrics)
