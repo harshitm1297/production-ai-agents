@@ -2,7 +2,7 @@
 
 ## Standard capstone
 
-[Utrecht birthday gift project](capstone_utrecht/README.md): five paired human/hamster scenes, ten completed video records, Nebius image and video Jobs, Object Storage outputs, agent tools, and evaluation evidence. The [silent story preview](capstone_utrecht/samples/utrecht-birthday-story-silent.mp4) contains all ten scenes.
+[Utrecht birthday gift project](capstone_utrecht/README.md): five paired human/hamster scenes, ten completed video records, Nebius image and video Jobs, Object Storage outputs, an agent-submitted pilot and evaluation evidence. See the [silent story preview](capstone_utrecht/samples/utrecht-birthday-story-silent.mp4), [evidence dashboard](capstone_utrecht/evidence/dashboard.html) and [project write-up](capstone_utrecht/PROJECT_WRITEUP.md).
 
 ## Homework 1
 

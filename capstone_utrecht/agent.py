@@ -7,6 +7,7 @@ run.py; its quality and receipt checks still apply.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -18,8 +19,8 @@ from pydantic_ai import Agent
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
 
-from evaluate import JUDGE_MODEL, judge_one, load_rows
-from run import HERE, RECORDS, STATE, cli, receipt_file, submit
+from evaluate import JUDGE_MODEL, judge_one
+from run import HERE, RECORDS, STATE, cli, receipt_file, rows, submit
 
 MODEL = "zai-org/GLM-5.3-Flash"
 
@@ -32,10 +33,15 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-id", default="utrecht-birthday-02")
     parser.add_argument("--bucket", default=os.getenv("NEBIUS_BUCKET"))
+    parser.add_argument("--records", type=Path, default=RECORDS,
+                        help="JSONL input manifest; a one-record manifest is useful for a pilot")
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--apply", action="store_true", help="Allow idempotent paid Job submissions")
     parser.add_argument("--question", default="Assess the capstone run and state the next required action.")
     args = parser.parse_args()
+    args.records = args.records.resolve()
+    records = rows(args.records, full=args.records == RECORDS)
+    record_ids = {row["id"] for row in records}
     if args.env_file:
         load_dotenv(args.env_file, override=False)
     key = os.getenv("TOKEN_FACTORY_API_KEY") or os.getenv("NEBIUS_API_KEY")
@@ -61,7 +67,7 @@ def main() -> None:
         name="utrecht_media_agent",
         model=model,
         instructions=(
-            "You coordinate a ten-record birthday media project. Call inspect_assets and "
+            f"You coordinate a {len(records)}-record birthday media run. Call inspect_assets and "
             "inspect_labels before giving a decision. Call inspect_job to check for existing "
             "GPU work. For a visual quality check, call judge_keyframe for one representative "
             "scene. You can use submit_sana_images and submit_wan_videos only when needed. "
@@ -73,8 +79,7 @@ def main() -> None:
 
     @agent.tool_plain
     def inspect_assets() -> dict:
-        """Count images and videos produced for the ten input records."""
-        records = load_rows()
+        """Count images and videos produced for this run's input records."""
         images = [r["id"] for r in records if (root / r["id"] / "image.png").is_file()]
         videos = [r["id"] for r in records if (root / r["id"] / "video.mp4").is_file()]
         return event("inspect_assets", {
@@ -86,16 +91,17 @@ def main() -> None:
     @agent.tool_plain
     def inspect_labels() -> dict:
         """Read the user's human image labels and the cached visual judge verdicts."""
-        import csv
-        with (HERE / "human_labels.csv").open(newline="", encoding="utf-8") as stream:
-            labels = {row["id"]: row["human_verdict"].strip().upper()
-                      for row in csv.DictReader(stream)}
+        labels = {}
+        if args.records == RECORDS:
+            with (HERE / "human_labels.csv").open(newline="", encoding="utf-8") as stream:
+                labels = {row["id"]: row["human_verdict"].strip().upper()
+                          for row in csv.DictReader(stream) if row["id"] in record_ids}
         judge_path = root / "judge.json"
         reviews = json.loads(judge_path.read_text(encoding="utf-8")) if judge_path.exists() else {}
         return event("inspect_labels", {
             "human_pass": sum(value == "PASS" for value in labels.values()),
             "human_retry": [ident for ident, value in labels.items() if value == "RETRY"],
-            "human_missing": [ident for ident, value in labels.items() if not value],
+            "human_missing": [ident for ident in record_ids if not labels.get(ident)],
             "judge_verdicts": {ident: review["verdict"] for ident, review in reviews.items()},
         })
 
@@ -120,8 +126,8 @@ def main() -> None:
     @agent.tool_plain
     def judge_keyframe(scene_id: str) -> dict:
         """Use a vision model on one selected image and its scene brief; cache the verdict."""
-        records = {row["id"]: row for row in load_rows()}
-        if scene_id not in records:
+        by_id = {row["id"]: row for row in records}
+        if scene_id not in by_id:
             return event("judge_keyframe", {"error": "unknown scene ID"})
         image = root / scene_id / "image.png"
         if not image.is_file():
@@ -132,7 +138,7 @@ def main() -> None:
         saved = reviews.get(scene_id)
         if not saved or saved.get("image_sha256") != digest or saved.get("model") != JUDGE_MODEL:
             try:
-                saved = judge_one(image, records[scene_id], key)
+                saved = judge_one(image, by_id[scene_id], key)
             except (ValueError, OSError) as exc:
                 return event("judge_keyframe", {"id": scene_id, "error": type(exc).__name__})
             saved["image_sha256"] = digest
@@ -148,7 +154,31 @@ def main() -> None:
             return event("submit_sana_images", {"submitted": False, "reason": "advisory mode"})
         if not args.bucket:
             return event("submit_sana_images", {"submitted": False, "reason": "bucket missing"})
-        submit(args.bucket, args.run_id, "images", attempt, RECORDS)
+        if all((root / row["id"] / "image.png").is_file() for row in records):
+            return event("submit_sana_images", {"submitted": False, "reason": "all images already present"})
+        for path in STATE.glob(f"{args.run_id}-images-a*.json"):
+            receipt = json.loads(path.read_text(encoding="utf-8"))
+            if not receipt.get("job_id"):
+                return event("submit_sana_images", {"submitted": False,
+                                                    "reason": "unresolved image intent receipt"})
+            if receipt["attempt"] == attempt:
+                return event("submit_sana_images", {"submitted": False,
+                                                    "reason": "image attempt receipt already exists",
+                                                    "job_id": receipt["job_id"]})
+            try:
+                job = json.loads(cli("ai", "job", "get", receipt["job_id"], "--format", "json"))
+                state = job["status"]["state"]
+            except (RuntimeError, KeyError, json.JSONDecodeError):
+                return event("submit_sana_images", {"submitted": False,
+                                                    "reason": "cannot confirm existing image Job state"})
+            if state not in {"COMPLETED", "ERROR", "FAILED", "CANCELLED", "CANCELED"}:
+                return event("submit_sana_images", {"submitted": False,
+                                                    "reason": f"image Job already {state}"})
+            if state == "COMPLETED":
+                return event("submit_sana_images", {"submitted": False,
+                                                    "reason": "completed image Job exists; fetch assets first",
+                                                    "job_id": receipt["job_id"]})
+        submit(args.bucket, args.run_id, "images", attempt, args.records)
         saved = json.loads(receipt_file(args.run_id, "images", attempt).read_text(encoding="utf-8"))
         return event("submit_sana_images", {"submitted": True, "job_id": saved.get("job_id")})
 
@@ -159,13 +189,20 @@ def main() -> None:
             return event("submit_wan_videos", {"submitted": False, "reason": "advisory mode"})
         if not args.bucket:
             return event("submit_wan_videos", {"submitted": False, "reason": "bucket missing"})
-        if all((root / row["id"] / "video.mp4").is_file() for row in load_rows()):
+        if args.records != RECORDS:
+            return event("submit_wan_videos", {"submitted": False,
+                                                "reason": "video batch requires the ten-record manifest"})
+        if all((root / row["id"] / "video.mp4").is_file() for row in records):
             return event("submit_wan_videos", {"submitted": False, "reason": "all videos already present"})
         for path in STATE.glob(f"{args.run_id}-videos-a*.json"):
             receipt = json.loads(path.read_text(encoding="utf-8"))
             if not receipt.get("job_id"):
                 return event("submit_wan_videos", {"submitted": False,
                                                     "reason": "unresolved video intent receipt"})
+            if receipt["attempt"] == attempt:
+                return event("submit_wan_videos", {"submitted": False,
+                                                    "reason": "video attempt receipt already exists",
+                                                    "job_id": receipt["job_id"]})
             try:
                 job = json.loads(cli("ai", "job", "get", receipt["job_id"],
                                      "--format", "json"))
@@ -176,13 +213,18 @@ def main() -> None:
             if state not in {"COMPLETED", "ERROR", "FAILED", "CANCELLED", "CANCELED"}:
                 return event("submit_wan_videos", {"submitted": False,
                                                     "reason": f"video Job already {state}"})
-        submit(args.bucket, args.run_id, "videos", attempt, RECORDS, quality_source="human")
+            if state == "COMPLETED":
+                return event("submit_wan_videos", {"submitted": False,
+                                                    "reason": "completed video Job exists; fetch assets first",
+                                                    "job_id": receipt["job_id"]})
+        submit(args.bucket, args.run_id, "videos", attempt, args.records, quality_source="human")
         saved = json.loads(receipt_file(args.run_id, "videos", attempt).read_text(encoding="utf-8"))
         return event("submit_wan_videos", {"submitted": True, "job_id": saved.get("job_id")})
 
     response = agent.run_sync(args.question)
     output = str(response.output)
     decision = {"at": now(), "model": MODEL, "run_id": args.run_id,
+                "records_sha256": hashlib.sha256(args.records.read_bytes()).hexdigest(),
                 "apply": args.apply, "output": output}
     (STATE / args.run_id / "agent_decision.json").write_text(
         json.dumps(decision, indent=2) + "\n", encoding="utf-8")

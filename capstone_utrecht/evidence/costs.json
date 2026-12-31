@@ -2,6 +2,20 @@
   "target_run_id": "utrecht-birthday-02",
   "jobs": [
     {
+      "job_id": "aijob-e00hgytp8aw456ak6a",
+      "run_id": "utrecht-agent-pilot-01",
+      "phase": "images",
+      "attempt": 1,
+      "state": "COMPLETED",
+      "platform": "gpu-h100-sxm",
+      "started_at": "2026-12-31T22:26:02.367113068Z",
+      "finished_at_or_cancel_requested_at": "2026-12-31T22:28:56.554366045Z",
+      "end_time_source": "job.finished_at",
+      "running_s": 174.187,
+      "on_demand_hourly_usd": 4.5,
+      "estimated_compute_usd": 0.2177
+    },
+    {
       "job_id": "aijob-e00pjgg65gkfdfjwtk",
       "run_id": "utrecht-birthday-01",
       "phase": "images",
@@ -142,7 +156,7 @@
       "estimated_compute_usd": 0.2215
     }
   ],
-  "estimated_compute_usd_including_attempts": 4.5435,
+  "estimated_compute_usd_including_attempts": 4.7612,
   "estimate_is_lower_bound": true,
   "estimate_complete": true,
   "active_or_unpriced_jobs": [],

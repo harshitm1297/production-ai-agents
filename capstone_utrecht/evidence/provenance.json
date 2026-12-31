@@ -1,0 +1,23 @@
+{
+  "run_id": "utrecht-birthday-02",
+  "input_manifest_sha256": "58066285f5c252b6edd8c2aa6003b4fefc0a00334424a36412ea58c49e240385",
+  "worker_script_sha256": "c84468f679398eb135ba99b6adf1be8869a0f1c12e5cb8b5b01e037b2a8c6b57",
+  "requirements_sha256": "0e7b99109d02bea4240e0e656e5e39b4ff7f46c6172c5911d973356a708722fe",
+  "worker_container_tag": "docker.io/mnrozhkov/santa-worker:v0.1.0",
+  "image_model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+  "video_model": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "historical_model_weight_revision": "not recorded by the 2026 run",
+  "selection_manifest_sha256": "6e35802dfd47e7f711a4a1e6f3e816fc6e675c081fe49dddd63ffe880016850a",
+  "selected_keyframe_sha256": {
+    "01-human-reveal": "1d867d5c601b9323000d76c584c72bb75f6067aa4dbfa75b1b0128d0b47a29eb",
+    "02-hamster-reveal": "cfbd5509ce0ab54192202ef4616506b0c5ea480c795d18738a48741631d4b4e6",
+    "03-human-key": "02f1f4fab56e2f1163c58a14279d99e2de334051fa49407fc0994bb64d2fdf9a",
+    "04-hamster-key": "2f693d37582410f1099fca9a9a0cc4e79f82e2d3856dd340bafc03645a8d1dcd",
+    "05-human-door": "1bdf4779316f3be31e3a7803581d6f460d240a9f9d230a67341b3518fb516f29",
+    "06-hamster-door": "b2bdf43992e1074f4132e44b41c0830797afafcda00ddb522c6e9d96d0f7561e",
+    "07-human-gold": "fbfdf99fbf7cb80618aed4eeb40de523274f3d1bb664eb81c7a23b57e1c65dd6",
+    "08-hamster-gold": "326f27935cad77123aec3e3548118ee0d2e35a0257f9a33e8d170ce585dae6e9",
+    "09-human-celebration": "8354c05834653d400d50c7bae3af08bbd438277818e1134ac796b243bb30e6a6",
+    "10-hamster-celebration": "697cc153a06211c53b7b74cd840ee4ec83ab112f3e00e6c11815113ca013d503"
+  }
+}

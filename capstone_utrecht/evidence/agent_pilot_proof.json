@@ -1,0 +1,133 @@
+{
+  "run_id": "utrecht-agent-pilot-01",
+  "input_id": "01-human-reveal",
+  "manifest_sha256": "3260a09e24f44c634734344d8e886a0b0affb6b7f2f6555c1e3a7cf45155ed9f",
+  "job": {
+    "job_id": "aijob-e00hgytp8aw456ak6a",
+    "run_id": "utrecht-agent-pilot-01",
+    "phase": "images",
+    "attempt": 1,
+    "state": "COMPLETED",
+    "platform": "gpu-h100-sxm",
+    "started_at": "2026-12-31T22:26:02.367113068Z",
+    "finished_at_or_cancel_requested_at": "2026-12-31T22:28:56.554366045Z",
+    "end_time_source": "job.finished_at",
+    "running_s": 174.187,
+    "on_demand_hourly_usd": 4.5,
+    "estimated_compute_usd": 0.2177
+  },
+  "object_key": "runs/capstone-utrecht/utrecht-agent-pilot-01/assets/01-human-reveal/image.png",
+  "image_sha256": "1d867d5c601b9323000d76c584c72bb75f6067aa4dbfa75b1b0128d0b47a29eb",
+  "matches_original_selected_keyframe": true,
+  "agent_tool_events": [
+    {
+      "at": "2026-12-31T22:22:23.783962+00:00",
+      "tool": "inspect_labels",
+      "result": {
+        "human_pass": 0,
+        "human_retry": [],
+        "human_missing": [
+          "01-human-reveal"
+        ],
+        "judge_verdicts": {}
+      }
+    },
+    {
+      "at": "2026-12-31T22:22:23.784405+00:00",
+      "tool": "inspect_job",
+      "result": {
+        "receipts": []
+      }
+    },
+    {
+      "at": "2026-12-31T22:22:23.784457+00:00",
+      "tool": "inspect_assets",
+      "result": {
+        "images": 0,
+        "videos": 0,
+        "missing_images": [
+          "01-human-reveal"
+        ],
+        "missing_videos": [
+          "01-human-reveal"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-31T22:22:40.349037+00:00",
+      "tool": "submit_sana_images",
+      "result": {
+        "submitted": true,
+        "job_id": "aijob-e00hgytp8aw456ak6a"
+      }
+    },
+    {
+      "at": "2026-12-31T22:30:20.563992+00:00",
+      "tool": "inspect_labels",
+      "result": {
+        "human_pass": 0,
+        "human_retry": [],
+        "human_missing": [
+          "01-human-reveal"
+        ],
+        "judge_verdicts": {}
+      }
+    },
+    {
+      "at": "2026-12-31T22:30:20.574654+00:00",
+      "tool": "inspect_assets",
+      "result": {
+        "images": 1,
+        "videos": 0,
+        "missing_images": [],
+        "missing_videos": [
+          "01-human-reveal"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-31T22:30:20.980899+00:00",
+      "tool": "inspect_job",
+      "result": {
+        "receipts": [
+          {
+            "phase": "images",
+            "attempt": 1,
+            "job_id": "aijob-e00hgytp8aw456ak6a",
+            "state": "COMPLETED"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-31T22:30:23.000215+00:00",
+      "tool": "submit_sana_images",
+      "result": {
+        "submitted": false,
+        "reason": "all images already present"
+      }
+    }
+  ],
+  "agent_decision": {
+    "at": "2026-12-31T22:30:27.409314+00:00",
+    "model": "zai-org/GLM-5.3-Flash",
+    "run_id": "utrecht-agent-pilot-01",
+    "records_sha256": "3260a09e24f44c634734344d8e886a0b0affb6b7f2f6555c1e3a7cf45155ed9f",
+    "apply": true,
+    "output": "Duplicate guard exercised \u2014 here's the full report for the one-record pilot:\n\n## Pilot state\n\n**Assets** (`inspect_assets`)\n- Images: 1 produced for the 1 input record \u2014 no missing images.\n- Videos: 0; missing video for scene `01-human-reveal`.\n\n**Labels** (`inspect_labels`)\n- `human_pass`: 0 \u2014 no human approvals recorded.\n- `human_retry`: empty.\n- `human_missing`: `01-human-reveal` \u2014 the human quality gate has not been exercised.\n- Judge verdicts: none cached (no `judge_keyframe` run yet).\n\n**Jobs** (`inspect_job`)\n- Images: attempt 1, Job `aijob-e00hgytp8aw456ak6a`, state **COMPLETED**.\n- Videos: no Job present.\n\n## Duplicate guard test\n\n`submit_sana_images(attempt=1)` was called exactly once. Result:\n\n- `submitted: false` \u2014 reason: **\"all images already present\"**\n- It did **not** start another Job. The existing receipt for the images phase blocked a duplicate, so the guard is working as intended.\n\n## Video\n\nPer your instruction, no video Job was started. (The preconditions also wouldn't support one yet: no human pass recorded.)\n\n## Next action & missing evidence\n\n- **Missing evidence:** a human label (or cached judge verdict) for `01-human-reveal`. I cannot claim the image passed.\n- **Next action:** run the quality gate on the produced keyframe \u2014 I can call `judge_keyframe(\"01-human-reveal\")` for a cached visual verdict, and you can add the human label. Only after the gate passes should `submit_wan_videos` be called; I'll hold off until then."
+  },
+  "worker_metrics": {
+    "records": {
+      "01-human-reveal": {
+        "image_s": 5.78,
+        "image_finished_at": "2026-12-31T22:28:55.407449+00:00"
+      }
+    },
+    "image_started_at": "2026-12-31T22:26:02.775117+00:00",
+    "model_image": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+    "model_video": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+    "image_load_s": 165.45,
+    "image_finished_at": "2026-12-31T22:28:55.717164+00:00",
+    "image_worker_runtime_s": 172.95
+  }
+}
